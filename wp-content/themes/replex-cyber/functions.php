@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 require get_stylesheet_directory() . '/inc/options.php';
 require get_stylesheet_directory() . '/inc/seo.php';
+require get_stylesheet_directory() . '/inc/copy.php';
 
 /** Swap the parent's stylesheet for this one. Its script (menu and contact form) is kept. */
 add_action(

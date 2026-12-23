@@ -16,6 +16,8 @@ get_header();
 <?php
 get_template_part( 'template-parts/shots' );
 get_template_part( 'template-parts/features' );
+get_template_part( 'template-parts/toolbox' );
+get_template_part( 'template-parts/promises' );
 while ( have_posts() ) :
 	the_post();
 	if ( trim( get_the_content() ) ) :
@@ -36,4 +38,5 @@ endwhile;
 	</div>
 </section>
 <?php
+get_template_part( 'template-parts/faq' );
 get_footer();

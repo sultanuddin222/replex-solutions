@@ -17,6 +17,8 @@ get_template_part( 'template-parts/features' );
 if ( trim( replex_option( 'screenshots' ) ) ) {
 	get_template_part( 'template-parts/shots' ); // Only screenshots added in the Customizer: the store's own are in the features above.
 }
+get_template_part( 'template-parts/toolbox' );
+get_template_part( 'template-parts/promises' );
 while ( have_posts() ) :
 	the_post();
 	if ( trim( get_the_content() ) ) :
@@ -37,4 +39,5 @@ endwhile;
 	</div>
 </section>
 <?php
+get_template_part( 'template-parts/faq' );
 get_footer();

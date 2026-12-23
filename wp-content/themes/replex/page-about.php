@@ -21,6 +21,7 @@ while ( have_posts() ) :
 		<?php
 	endif;
 endwhile;
+get_template_part( 'template-parts/values' );
 get_template_part( 'template-parts/people' );
 get_template_part( 'template-parts/app' );
 get_footer();
