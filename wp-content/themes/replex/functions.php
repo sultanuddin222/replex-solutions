@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/contact.php';
 require get_template_directory() . '/inc/app-ads.php';
+require get_template_directory() . '/inc/blog.php';
 require get_template_directory() . '/inc/starter-pages.php';
 
 add_action(
@@ -20,7 +21,7 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'align-wide' );
 		add_theme_support( 'automatic-feed-links' );
-		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'comment-form', 'comment-list' ) );
 		add_theme_support(
 			'custom-logo',
 			array(
@@ -41,6 +42,9 @@ add_action(
 		$uri = get_template_directory_uri();
 		wp_enqueue_style( 'replex', $uri . '/assets/css/main.css', array(), filemtime( $dir . '/assets/css/main.css' ) );
 		wp_enqueue_script( 'replex', $uri . '/assets/js/main.js', array(), filemtime( $dir . '/assets/js/main.js' ), true );
+		if ( is_single() && comments_open() && get_option( 'thread_comments' ) ) {
+			wp_enqueue_script( 'comment-reply' );
+		}
 	}
 );
 
@@ -89,6 +93,7 @@ function replex_play_button( $class = '' ) {
 function replex_fallback_menu() {
 	$items = array(
 		__( 'PDF Reader', 'replex' ) => replex_page_url( 'pdf-reader', '#app' ),
+		__( 'Blogs', 'replex' )      => replex_blog_url(),
 		__( 'About', 'replex' )      => replex_page_url( 'about', '#about' ),
 		__( 'Contact', 'replex' )    => replex_page_url( 'contact', '#contact' ),
 	);

@@ -8,11 +8,15 @@ A push to `main` that changes the theme uploads it over FTP (`.github/workflows/
 
 The connection is encrypted and the server's certificate is checked, so `FTP_HOST` must be a name the certificate covers. The WordPress folder is found automatically. If that fails, set the repository variable `WP_DIR` to its path.
 
-After the first upload, activate **Replex** under Appearance > Themes. That creates the PDF Reader, About, Contact and Privacy Policy pages. The policy is at `/pdf-reader/privacy-policy/`, and its text is edited in WordPress.
+After the first upload, activate **Replex** under Appearance > Themes. That creates the Home, Blogs, PDF Reader, About, Contact and Privacy Policy pages. The policy is at `/pdf-reader/privacy-policy/`, and its text is edited in WordPress.
 
 ## Editing content
 
 Appearance > Customize > Replex has the headline, intro, photos, screenshots, app icon, Google Play link and contact email. Text added to the PDF Reader, About or Contact page in the editor appears below the designed sections.
+
+## Blog
+
+Posts written under Posts > Add New appear at `/blogs/`, newest first. Set a featured image to give a post its own picture. Posts without one get an illustration. Comments follow Settings > Discussion.
 
 ## app-ads.txt
 

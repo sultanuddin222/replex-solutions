@@ -12,6 +12,8 @@ add_action( 'init', 'replex_create_pages', 20 );
 
 function replex_create_pages() {
 	$pages = array(
+		'home'                      => __( 'Home', 'replex' ),
+		'blogs'                     => __( 'Blogs', 'replex' ),
 		'pdf-reader'                => __( 'PDF Reader', 'replex' ),
 		'about'                     => __( 'About', 'replex' ),
 		'contact'                   => __( 'Contact', 'replex' ),
@@ -41,6 +43,15 @@ function replex_create_pages() {
 				'post_content' => wp_slash( $content ),
 			)
 		);
+	}
+
+	// Point WordPress at the Home and Blogs pages, unless a home page was already chosen.
+	$home = get_page_by_path( 'home' );
+	$blog = get_page_by_path( 'blogs' );
+	if ( in_array( 'blogs', $todo, true ) && $home && $blog && 'posts' === get_option( 'show_on_front' ) ) {
+		update_option( 'page_on_front', $home->ID );
+		update_option( 'page_for_posts', $blog->ID );
+		update_option( 'show_on_front', 'page' );
 	}
 }
 
