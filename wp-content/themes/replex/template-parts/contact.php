@@ -12,9 +12,8 @@ $replex_h = isset( $args['heading'] ) && 'h1' === $args['heading'] ? 'h1' : 'h2'
 			<p class="lead"><?php esc_html_e( 'Found a bug? Got an idea? Want to work together? Tell us.', 'replex' ); ?></p>
 			<p><a class="contact__mail" href="mailto:<?php echo esc_attr( replex_option( 'email' ) ); ?>"><?php echo esc_html( replex_option( 'email' ) ); ?></a></p>
 		</div>
-		<form class="form" method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-contact data-failed="<?php /* translators: %s: email address */ echo esc_attr( sprintf( __( 'The message couldn’t be sent. Please email %s instead.', 'replex' ), replex_option( 'email' ) ) ); ?>">
+		<form class="form" method="post" action="<?php echo esc_url( rest_url( 'replex/v1/contact' ) ); ?>" data-contact data-captcha="<?php echo esc_url( rest_url( 'replex/v1/captcha' ) ); ?>" data-failed="<?php /* translators: %s: email address */ echo esc_attr( sprintf( __( 'The message couldn’t be sent. Please email %s instead.', 'replex' ), replex_option( 'email' ) ) ); ?>">
 			<noscript><p class="form__notice form__notice--error"><?php /* translators: %s: email address */ echo esc_html( sprintf( __( 'This form needs JavaScript. Please email %s instead.', 'replex' ), replex_option( 'email' ) ) ); ?></p></noscript>
-			<input type="hidden" name="action" value="replex_contact">
 			<input type="hidden" name="captcha_token">
 			<label for="your_name"><?php esc_html_e( 'Your name', 'replex' ); ?></label>
 			<input id="your_name" name="your_name" type="text" maxlength="100" autocomplete="name" required>

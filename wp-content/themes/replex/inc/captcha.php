@@ -111,10 +111,27 @@ function replex_captcha_image( $text ) {
 	return 'data:image/png;base64,' . base64_encode( ob_get_clean() ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
 }
 
-/** The picture is fetched separately, so a cached page never hands out an old one. */
-function replex_ajax_captcha() {
-	nocache_headers();
-	wp_send_json_success( replex_captcha_new() );
-}
-add_action( 'wp_ajax_replex_captcha', 'replex_ajax_captcha' );
-add_action( 'wp_ajax_nopriv_replex_captcha', 'replex_ajax_captcha' );
+/**
+ * The picture is fetched separately, so a cached page never hands out an old one.
+ * The REST API is used because the host puts a browser check in front of wp-admin,
+ * which would block these requests at admin-ajax.php.
+ */
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'replex/v1',
+			'/captcha',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => function () {
+					$response = new WP_REST_Response( replex_captcha_new() );
+					$response->header( 'Cache-Control', 'no-store, max-age=0' );
+					$response->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+					return $response;
+				},
+			)
+		);
+	}
+);

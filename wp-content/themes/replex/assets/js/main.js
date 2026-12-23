@@ -49,19 +49,19 @@
 			say( 'error', form.dataset.failed );
 		}
 		function newCaptcha() {
-			return fetch( url + '?action=replex_captcha', { cache: 'no-store' } )
+			return fetch( form.dataset.captcha, { cache: 'no-store' } )
 				.then( function ( r ) {
 					return r.json();
 				} )
-				.then( function ( r ) {
-					form.elements.captcha_token.value = r.data.token;
+			.then( function ( r ) {
+					form.elements.captcha_token.value = r.token;
 					form.elements.captcha.value = '';
-					img.hidden = ! r.data.image;
-					if ( r.data.image ) {
-						img.src = r.data.image;
+					img.hidden = ! r.image;
+					if ( r.image ) {
+						img.src = r.image;
 					}
-					question.hidden = ! r.data.question;
-					question.textContent = r.data.question;
+					question.hidden = ! r.question;
+					question.textContent = r.question;
 				} );
 		}
 
@@ -84,14 +84,14 @@
 				.then( function ( r ) {
 					return r.json();
 				} )
-				.then( function ( r ) {
-					say( r.success ? 'ok' : 'error', r.data.message );
-					if ( r.success ) {
+			.then( function ( r ) {
+					say( r.ok ? 'ok' : 'error', r.message );
+					if ( r.ok ) {
 						form.reset();
 					}
 					// A used captcha can't be sent again.
-					var field = r.data.field;
-					return ( r.success || ! field || field === 'captcha' ? newCaptcha() : Promise.resolve() ).then( function () {
+					var field = r.field;
+					return ( r.ok || ! field || field === 'captcha' ? newCaptcha() : Promise.resolve() ).then( function () {
 						if ( field ) {
 							form.elements[ field ].focus();
 						}
