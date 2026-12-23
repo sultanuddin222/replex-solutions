@@ -47,6 +47,10 @@ function replex_seo_texts() {
 			__( 'Offline AI for PDFs on Android | Real PDF Reader', 'replex' ),
 			__( 'Summarize, question, translate and edit PDFs with AI that runs on your phone. Download a model once and your documents are never uploaded for it.', 'replex' ),
 		),
+		'pdf-reader/terms'          => array(
+			__( 'Real PDF Reader Terms of Service | Replex Solutions', 'replex' ),
+			__( 'The terms for using the Real PDF Reader app: your files, AI features, signatures, fair use and how to reach Replex Solutions.', 'replex' ),
+		),
 		'press-kit'                 => array(
 			__( 'Press Kit: Logos and Screenshots | Replex Solutions', 'replex' ),
 			__( 'Download the Replex Solutions logo, the Real PDF Reader icon and screenshots, with short descriptions to use in articles and reviews.', 'replex' ),
