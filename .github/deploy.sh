@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Finds WordPress on the server, then mirrors the Replex theme into it.
+# Finds WordPress on the server, then mirrors the Replex themes into it.
 set -euo pipefail
 
 : "${FTP_HOST:?}" "${FTP_USERNAME:?}" "${LFTP_PASSWORD:?}"
 port="${FTP_PORT:-21}"
 host="${FTP_HOST#*://}"
 host="${host%%/*}"
-theme="wp-content/themes/replex"
+themes=("replex" "replex-cyber")
 
 scheme=ftp
 [ "$port" = 22 ] && scheme=sftp
@@ -48,5 +48,8 @@ if [ -z "$found" ]; then
 fi
 
 echo "WordPress found in: $found"
-remote "mirror --reverse --delete --verbose --no-perms \"$theme\" \"$found/$theme\""
-echo "Theme uploaded"
+for theme in "${themes[@]}"; do
+  path="wp-content/themes/$theme"
+  remote "mirror --reverse --delete --verbose --no-perms \"$path\" \"$found/$path\""
+  echo "Uploaded: $theme"
+done

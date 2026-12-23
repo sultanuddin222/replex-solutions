@@ -1,12 +1,13 @@
 name: Deploy theme
 
-# Uploads wp-content/themes/replex to the WordPress site over FTP.
-# Only that one theme folder is changed on the server.
+# Uploads the two Replex themes to the WordPress site over FTP.
+# Only their own two folders are changed on the server. It never changes which one is active.
 on:
   push:
     branches: [main]
     paths:
       - wp-content/themes/replex/**
+      - wp-content/themes/replex-cyber/**
       - .github/workflows/deploy.yml
       - .github/deploy.sh
   workflow_dispatch:

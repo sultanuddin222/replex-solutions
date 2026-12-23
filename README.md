@@ -1,10 +1,13 @@
 # Replex Solutions website
 
-WordPress theme for [replexsolutions.com](https://replexsolutions.com). The theme is in `wp-content/themes/replex`.
+WordPress theme for [replexsolutions.com](https://replexsolutions.com). There are two looks, and you switch between them under Appearance > Themes:
+
+- **Replex** (`wp-content/themes/replex`): the playful one.
+- **Replex Cyber** (`wp-content/themes/replex-cyber`): a sleek red and blue cyberpunk one. It is a child theme, so Replex must stay installed. Pages, contact form, captcha, SEO and app-ads.txt come from Replex, and changes to those there apply to both.
 
 ## Deploying
 
-A push to `main` that changes the theme uploads it over FTP (`.github/workflows/deploy.yml`). It uses the repository secrets `FTP_HOST`, `FTP_PORT`, `FTP_USERNAME` and `FTP_PASS`, and changes only the theme's own folder on the server. Edits made to that folder on the server are overwritten.
+A push to `main` that changes either theme uploads both over FTP (`.github/workflows/deploy.yml`). It uses the repository secrets `FTP_HOST`, `FTP_PORT`, `FTP_USERNAME` and `FTP_PASS`, and changes only the themes' own folders on the server. Edits made to those folders on the server are overwritten.
 
 The connection is encrypted and the server's certificate is checked, so `FTP_HOST` must be a name the certificate covers. The WordPress folder is found automatically. If that fails, set the repository variable `WP_DIR` to its path.
 
@@ -13,6 +16,8 @@ After the first upload, activate **Replex** under Appearance > Themes. That crea
 ## Editing content
 
 Appearance > Customize > Replex has the headline, intro, photos, screenshots, app icon, Google Play link and contact email. Text added to the PDF Reader, About or Contact page in the editor appears below the designed sections.
+
+Replex Cyber has the same settings. It uses what was set for Replex until a value is set for Replex Cyber itself, except the headline and intro, which have their own wording. Screenshots added there appear as a row on the PDF Reader page; the pictures in its feature list are part of the theme.
 
 ## Blog
 
@@ -35,4 +40,5 @@ The theme serves its `app-ads.txt` at `https://replexsolutions.com/app-ads.txt` 
 - Photos: Vitaly Gariev, Brooke Cagle and Seyi Ariyo on Unsplash (Unsplash License), loaded from Unsplash.
 - App icon, screenshots and share image: Replex Solutions store assets.
 - Illustrations: Fluent Emoji by Microsoft (MIT). The PDF page mascot is original to this theme.
-- Fonts: Fredoka and Nunito (SIL Open Font License), bundled.
+- Fonts: Fredoka, Nunito, Chakra Petch and Barlow (SIL Open Font License), bundled.
+- Replex Cyber's city scenes are original 3D renders that use the Replex logo and the app's store images.
