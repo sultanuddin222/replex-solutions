@@ -7,8 +7,8 @@ if ( ! $replex_shots ) {
 ?>
 <section class="shots" aria-label="<?php esc_attr_e( 'App screenshots', 'replex' ); ?>">
 	<ul class="shots__row" tabindex="0">
-		<?php foreach ( array_values( $replex_shots ) as $replex_i => $replex_url ) : ?>
-			<li><img src="<?php echo esc_url( $replex_url ); ?>" alt="<?php /* translators: %d: screenshot number */ echo esc_attr( sprintf( __( 'Real PDF Reader screenshot %d', 'replex' ), $replex_i + 1 ) ); ?>" data-hide-on-error></li>
+		<?php foreach ( $replex_shots as $replex_url => $replex_alt ) : ?>
+			<li><img src="<?php echo esc_url( $replex_url ); ?>" alt="<?php echo esc_attr( $replex_alt ); ?>" data-hide-on-error></li>
 		<?php endforeach; ?>
 	</ul>
 </section>

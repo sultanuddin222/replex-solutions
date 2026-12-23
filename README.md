@@ -8,15 +8,19 @@ A push to `main` that changes the theme uploads it over FTP (`.github/workflows/
 
 The connection is encrypted and the server's certificate is checked, so `FTP_HOST` must be a name the certificate covers. The WordPress folder is found automatically. If that fails, set the repository variable `WP_DIR` to its path.
 
-After the first upload, activate **Replex** under Appearance > Themes. That creates the PDF Reader, About and Contact pages.
+After the first upload, activate **Replex** under Appearance > Themes. That creates the PDF Reader, About, Contact and Privacy Policy pages. The policy is at `/pdf-reader/privacy-policy/`, and its text is edited in WordPress.
 
 ## Editing content
 
 Appearance > Customize > Replex has the headline, intro, photos, screenshots, app icon, Google Play link and contact email. Text added to the PDF Reader, About or Contact page in the editor appears below the designed sections.
 
+## app-ads.txt
+
+The theme serves its `app-ads.txt` at `https://replexsolutions.com/app-ads.txt` for AdMob. Change the file in the theme folder to update it.
+
 ## Image and font credits
 
 - Photos: Vitaly Gariev, Brooke Cagle and Seyi Ariyo on Unsplash (Unsplash License), loaded from Unsplash.
-- App icon and screenshots: loaded from the app's Google Play listing.
+- App icon, screenshots and share image: Replex Solutions store assets.
 - Illustrations: Fluent Emoji by Microsoft (MIT). The PDF page mascot is original to this theme.
 - Fonts: Fredoka and Nunito (SIL Open Font License), bundled.

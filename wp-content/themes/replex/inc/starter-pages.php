@@ -1,42 +1,57 @@
 <?php
 /**
- * Creates the PDF Reader, About and Contact pages when the theme is first activated.
- * Pages that already exist are left alone.
+ * Creates the site's pages. Each page is only ever created once, so pages that
+ * are edited, renamed or deleted in WordPress stay that way.
  *
  * @package replex
  */
 
 defined( 'ABSPATH' ) || exit;
 
+add_action( 'init', 'replex_create_pages', 20 );
+
+function replex_create_pages() {
+	$pages = array(
+		'pdf-reader'                => __( 'PDF Reader', 'replex' ),
+		'about'                     => __( 'About', 'replex' ),
+		'contact'                   => __( 'Contact', 'replex' ),
+		'pdf-reader/privacy-policy' => __( 'Privacy Policy', 'replex' ),
+	);
+	$done  = (array) get_option( 'replex_pages_created', array() );
+	$todo  = array_diff( array_keys( $pages ), $done );
+	if ( ! $todo ) {
+		return;
+	}
+	update_option( 'replex_pages_created', array_merge( $done, $todo ) );
+
+	foreach ( $todo as $path ) {
+		if ( get_page_by_path( $path ) ) {
+			continue;
+		}
+		$parent  = strpos( $path, '/' ) ? get_page_by_path( dirname( $path ) ) : null;
+		$file    = get_template_directory() . '/inc/content/' . basename( $path ) . '.html';
+		$content = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_name'    => basename( $path ),
+				'post_title'   => $pages[ $path ],
+				'post_parent'  => $parent ? $parent->ID : 0,
+				'post_content' => wp_slash( $content ),
+			)
+		);
+	}
+}
+
+/** Readable page addresses, unless the site already uses them. */
 add_action(
 	'after_switch_theme',
 	function () {
-		if ( get_option( 'replex_pages_created' ) ) {
-			return;
-		}
-		$pages = array(
-			'pdf-reader' => __( 'PDF Reader', 'replex' ),
-			'about'      => __( 'About', 'replex' ),
-			'contact'    => __( 'Contact', 'replex' ),
-		);
-		foreach ( $pages as $slug => $title ) {
-			if ( ! get_page_by_path( $slug ) ) {
-				wp_insert_post(
-					array(
-						'post_type'   => 'page',
-						'post_status' => 'publish',
-						'post_name'   => $slug,
-						'post_title'  => $title,
-					)
-				);
-			}
-		}
-		// Readable page addresses, unless the site already uses them.
 		if ( ! get_option( 'permalink_structure' ) ) {
 			global $wp_rewrite;
 			$wp_rewrite->set_permalink_structure( '/%postname%/' );
 			flush_rewrite_rules();
 		}
-		update_option( 'replex_pages_created', 1 );
 	}
 );

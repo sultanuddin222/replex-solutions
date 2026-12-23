@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/contact.php';
+require get_template_directory() . '/inc/app-ads.php';
 require get_template_directory() . '/inc/starter-pages.php';
 
 add_action(
@@ -55,7 +56,7 @@ add_action(
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( $desc ) );
 			printf( '<meta property="og:title" content="%s">' . "\n", esc_attr( get_bloginfo( 'name' ) ) );
 			printf( '<meta property="og:description" content="%s">' . "\n", esc_attr( $desc ) );
-			printf( '<meta property="og:image" content="%s">' . "\n", esc_url( replex_asset( 'icon.png' ) ) );
+			printf( '<meta property="og:image" content="%s">' . "\n", esc_url( replex_asset( 'app/share.jpg' ) ) );
 		}
 	}
 );
