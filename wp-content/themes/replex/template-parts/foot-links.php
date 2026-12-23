@@ -11,6 +11,7 @@ $replex_columns = array(
 		__( 'Help', 'replex' )           => replex_page_url( 'help', '#contact' ),
 		__( 'Contact', 'replex' )        => replex_page_url( 'contact', '#contact' ),
 		__( 'Privacy policy', 'replex' ) => replex_page_url( 'pdf-reader/privacy-policy', '#app' ),
+		__( 'Terms', 'replex' )          => replex_page_url( 'pdf-reader/terms', '#app' ),
 	),
 	__( 'Company', 'replex' ) => array(
 		__( 'About', 'replex' )     => replex_page_url( 'about', '#about' ),

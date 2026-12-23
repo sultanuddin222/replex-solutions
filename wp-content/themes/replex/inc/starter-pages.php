@@ -21,6 +21,7 @@ function replex_create_pages() {
 		'help'                      => __( 'Help', 'replex' ),
 		'pdf-reader/offline-ai'     => __( 'Offline AI', 'replex' ),
 		'press-kit'                 => __( 'Press Kit', 'replex' ),
+		'pdf-reader/terms'          => __( 'Terms of Service', 'replex' ),
 	);
 	$done  = (array) get_option( 'replex_pages_created', array() );
 	$todo  = array_diff( array_keys( $pages ), $done );

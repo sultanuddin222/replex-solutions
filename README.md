@@ -13,13 +13,13 @@ Each theme is uploaded to a hidden folder first and then swapped in by renaming,
 
 The connection is encrypted and the server's certificate is checked, so `FTP_HOST` must be a name the certificate covers. The WordPress folder is found automatically. If that fails, set the repository variable `WP_DIR` to its path.
 
-After the first upload, activate **Replex** under Appearance > Themes. That creates the Home, Blogs, PDF Reader, Offline AI, Help, About, Contact, Press Kit and Privacy Policy pages and six blog posts. Each is created once, so anything you edit or delete in WordPress stays that way.
+After the first upload, activate **Replex** under Appearance > Themes. That creates the Home, Blogs, PDF Reader, Offline AI, Help, About, Contact, Press Kit, Privacy Policy and Terms of Service pages and six blog posts. Each is created once, so anything you edit or delete in WordPress stays that way.
 
 ## Editing content
 
 Appearance > Customize > Replex has the headline, intro, photos, screenshots, app icon, Google Play link and contact email. Text added to the PDF Reader, About or Contact page in the editor appears below the designed sections.
 
-The questions on the Help page, and the text of the Offline AI, Press Kit and Privacy Policy pages, are edited under Pages. On the Help page, a heading with an HTML anchor (Block > Advanced) gets a link at the top. The files in `inc/content` are only the first version of these texts.
+The questions on the Help page, and the text of the Offline AI, Press Kit, Privacy Policy and Terms of Service pages, are edited under Pages. On the Help page, a heading with an HTML anchor (Block > Advanced) gets a link at the top. The files in `inc/content` are only the first version of these texts.
 
 The shared sections (tool list, privacy promises, values, short questions) are in `replex/inc/copy.php`. Replex Cyber rewords their headings in `replex-cyber/inc/copy.php`.
 
