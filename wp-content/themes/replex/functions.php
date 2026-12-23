@@ -13,6 +13,7 @@ require get_template_directory() . '/inc/contact.php';
 require get_template_directory() . '/inc/app-ads.php';
 require get_template_directory() . '/inc/blog.php';
 require get_template_directory() . '/inc/starter-pages.php';
+require get_template_directory() . '/inc/seo.php';
 
 add_action(
 	'after_setup_theme',
@@ -49,19 +50,12 @@ add_action(
 	}
 );
 
-/** Use the Replex icon and a page description until they are set in WordPress or by an SEO plugin. */
+/** Use the Replex icon until a site icon is set in WordPress. */
 add_action(
 	'wp_head',
 	function () {
 		if ( ! has_site_icon() ) {
 			printf( '<link rel="icon" href="%1$s"><link rel="apple-touch-icon" href="%1$s">' . "\n", esc_url( replex_asset( 'icon.png' ) ) );
-		}
-		if ( is_front_page() && ! defined( 'WPSEO_VERSION' ) && ! class_exists( 'RankMath' ) ) {
-			$desc = replex_option( 'hero_text' );
-			printf( '<meta name="description" content="%s">' . "\n", esc_attr( $desc ) );
-			printf( '<meta property="og:title" content="%s">' . "\n", esc_attr( get_bloginfo( 'name' ) ) );
-			printf( '<meta property="og:description" content="%s">' . "\n", esc_attr( $desc ) );
-			printf( '<meta property="og:image" content="%s">' . "\n", esc_url( replex_asset( 'app/share.jpg' ) ) );
 		}
 	}
 );

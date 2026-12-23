@@ -18,6 +18,10 @@ Appearance > Customize > Replex has the headline, intro, photos, screenshots, ap
 
 Posts written under Posts > Add New appear at `/blogs/`, newest first. Set a featured image to give a post its own picture. Posts without one get an illustration. Comments follow Settings > Discussion.
 
+## SEO
+
+`inc/seo.php` holds a title and description for each page. With Yoast SEO active they are copied once into Yoast's fields, only where a field is empty, and are edited there afterwards. Blog posts without a Yoast description get one from their excerpt or opening text.
+
 ## Contact form
 
 Messages go to the email set under Appearance > Customize > Replex (info@replexsolutions.com by default). The captcha is drawn by the theme itself, so it needs no account or keys.
