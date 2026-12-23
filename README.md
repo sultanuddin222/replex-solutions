@@ -9,6 +9,8 @@ WordPress theme for [replexsolutions.com](https://replexsolutions.com). There ar
 
 A push to `main` that changes either theme uploads both over FTP (`.github/workflows/deploy.yml`). It uses the repository secrets `FTP_HOST`, `FTP_PORT`, `FTP_USERNAME` and `FTP_PASS`, and changes only the themes' own folders on the server. Edits made to those folders on the server are overwritten.
 
+Each theme is uploaded to a hidden folder first and then swapped in by renaming, so visitors never get a half-uploaded theme.
+
 The connection is encrypted and the server's certificate is checked, so `FTP_HOST` must be a name the certificate covers. The WordPress folder is found automatically. If that fails, set the repository variable `WP_DIR` to its path.
 
 After the first upload, activate **Replex** under Appearance > Themes. That creates the Home, Blogs, PDF Reader, Offline AI, Help, About, Contact, Press Kit and Privacy Policy pages and six blog posts. Each is created once, so anything you edit or delete in WordPress stays that way.

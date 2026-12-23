@@ -48,8 +48,36 @@ if [ -z "$found" ]; then
 fi
 
 echo "WordPress found in: $found"
+dir="$found/wp-content/themes"
+
+# Upload complete copies next to the live themes first. WordPress ignores folders that start with a dot.
 for theme in "${themes[@]}"; do
-  path="wp-content/themes/$theme"
-  remote "mirror --reverse --delete --verbose --no-perms \"$path\" \"$found/$path\""
+  remote "mirror --reverse --delete --verbose --no-perms \"wp-content/themes/$theme\" \"$dir/.$theme-new\""
   echo "Uploaded: $theme"
+done
+
+# Then swap them in by renaming, so the site never runs a half-uploaded theme.
+swap="cd \"$dir\";"
+for theme in "${themes[@]}"; do
+  if remote "cd \"$dir/.$theme-old\"" 2>/dev/null; then
+    remote "rm -r \"$dir/.$theme-old\""
+  fi
+  if remote "cd \"$dir/$theme\"" 2>/dev/null; then
+    swap+=" mv \"$theme\" \".$theme-old\";"
+  fi
+  swap+=" mv \".$theme-new\" \"$theme\";"
+done
+if ! remote "$swap"; then
+  echo "::error::The swap failed. Putting back any theme that is missing."
+  for theme in "${themes[@]}"; do
+    remote "cd \"$dir/$theme\"" 2>/dev/null || remote "cd \"$dir\"; mv \".$theme-old\" \"$theme\""
+  done
+  exit 1
+fi
+echo "Live: ${themes[*]}"
+
+for theme in "${themes[@]}"; do
+  if remote "cd \"$dir/.$theme-old\"" 2>/dev/null; then
+    remote "rm -r \"$dir/.$theme-old\""
+  fi
 done
