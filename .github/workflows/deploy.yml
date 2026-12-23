@@ -1,0 +1,39 @@
+name: Deploy theme
+
+# Uploads wp-content/themes/replex to the WordPress site over FTP.
+# Only that one theme folder is changed on the server.
+on:
+  push:
+    branches: [main]
+    paths:
+      - wp-content/themes/replex/**
+      - .github/workflows/deploy.yml
+      - .github/deploy.sh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: find wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload theme
+        run: bash .github/deploy.sh
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASS }}
+          # Optional repository variable: the WordPress folder on the server.
+          WP_DIR: ${{ vars.WP_DIR }}
