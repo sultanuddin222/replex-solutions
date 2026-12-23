@@ -7,6 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require get_template_directory() . '/inc/copy.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/captcha.php';
 require get_template_directory() . '/inc/contact.php';
@@ -89,6 +90,7 @@ function replex_fallback_menu() {
 	$items = array(
 		__( 'PDF Reader', 'replex' ) => replex_page_url( 'pdf-reader', '#app' ),
 		__( 'Blogs', 'replex' )      => replex_blog_url(),
+		__( 'Help', 'replex' )       => replex_page_url( 'help', '#contact' ),
 		__( 'About', 'replex' )      => replex_page_url( 'about', '#about' ),
 		__( 'Contact', 'replex' )    => replex_page_url( 'contact', '#contact' ),
 	);

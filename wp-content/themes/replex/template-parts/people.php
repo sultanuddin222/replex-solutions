@@ -14,5 +14,6 @@
 				<div class="snap"><img src="<?php echo esc_url( replex_option( $replex_key ) ); ?>" alt="<?php echo esc_attr( $replex_alt ); ?>" width="1200" height="1200" loading="lazy" data-hide-on-error></div>
 			<?php endforeach; ?>
 		</div>
+		<?php get_template_part( 'template-parts/uses' ); ?>
 	</div>
 </section>

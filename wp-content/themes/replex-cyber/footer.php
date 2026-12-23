@@ -3,11 +3,8 @@
 <footer class="foot">
 	<div class="wrap foot__in">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img class="foot__logo" src="<?php echo esc_url( replex_cyber_asset( 'logo-stacked.webp' ) ); ?>" alt="Replex Solutions" width="1000" height="280" loading="lazy"></a>
-		<ul class="foot__links">
-			<li><a href="<?php echo esc_url( replex_option( 'play_url' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Google Play', 'replex' ); ?></a></li>
-			<li><a href="<?php echo esc_url( replex_page_url( 'pdf-reader/privacy-policy', '#app' ) ); ?>"><?php esc_html_e( 'Privacy policy', 'replex' ); ?></a></li>
-			<li><a href="mailto:<?php echo esc_attr( replex_option( 'email' ) ); ?>"><?php echo esc_html( replex_option( 'email' ) ); ?></a></li>
-		</ul>
+		<?php get_template_part( 'template-parts/foot-links' ); ?>
+		<p class="foot__mail"><a href="mailto:<?php echo esc_attr( replex_option( 'email' ) ); ?>"><?php echo esc_html( replex_option( 'email' ) ); ?></a></p>
 		<p class="foot__small">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Replex Solutions</p>
 	</div>
 </footer>

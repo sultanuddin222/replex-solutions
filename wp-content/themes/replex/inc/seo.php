@@ -39,6 +39,18 @@ function replex_seo_texts() {
 			__( 'Real PDF Reader Privacy Policy | Replex Solutions', 'replex' ),
 			__( 'How Real PDF Reader handles your files, AI features, usage data and crash reports, and how to turn data sharing off or delete your data.', 'replex' ),
 		),
+		'help'                      => array(
+			__( 'Real PDF Reader Help and FAQ | Replex Solutions', 'replex' ),
+			__( 'Answers about signing, saving, merging, passwords, offline AI and privacy in Real PDF Reader for Android, and how to report a problem.', 'replex' ),
+		),
+		'pdf-reader/offline-ai'     => array(
+			__( 'Offline AI for PDFs on Android | Real PDF Reader', 'replex' ),
+			__( 'Summarize, question, translate and edit PDFs with AI that runs on your phone. Download a model once and your documents are never uploaded for it.', 'replex' ),
+		),
+		'press-kit'                 => array(
+			__( 'Press Kit: Logos and Screenshots | Replex Solutions', 'replex' ),
+			__( 'Download the Replex Solutions logo, the Real PDF Reader icon and screenshots, with short descriptions to use in articles and reviews.', 'replex' ),
+		),
 	);
 }
 
