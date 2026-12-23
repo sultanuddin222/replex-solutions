@@ -32,6 +32,78 @@
 		img.addEventListener( 'error', hide );
 	} );
 
+	// Contact form: get a captcha when the form comes near, send without leaving the page.
+	document.querySelectorAll( '[data-contact]' ).forEach( function ( form ) {
+		var img = form.querySelector( '.captcha__img' );
+		var question = form.querySelector( '.captcha__question' );
+		var notice = form.querySelector( '.form__notice[role]' );
+		var button = form.querySelector( '[type="submit"]' );
+		var url = form.getAttribute( 'action' );
+
+		function say( type, text ) {
+			notice.className = 'form__notice form__notice--' + type;
+			notice.textContent = text;
+			notice.hidden = false;
+		}
+		function fail() {
+			say( 'error', form.dataset.failed );
+		}
+		function newCaptcha() {
+			return fetch( url + '?action=replex_captcha', { cache: 'no-store' } )
+				.then( function ( r ) {
+					return r.json();
+				} )
+				.then( function ( r ) {
+					form.elements.captcha_token.value = r.data.token;
+					form.elements.captcha.value = '';
+					img.hidden = ! r.data.image;
+					if ( r.data.image ) {
+						img.src = r.data.image;
+					}
+					question.hidden = ! r.data.question;
+					question.textContent = r.data.question;
+				} );
+		}
+
+		form.querySelector( '.captcha__new' ).addEventListener( 'click', function () {
+			newCaptcha().then( function () {
+				form.elements.captcha.focus();
+			} ).catch( fail );
+		} );
+		new IntersectionObserver( function ( entries, observer ) {
+			if ( entries[ 0 ].isIntersecting ) {
+				observer.disconnect();
+				newCaptcha().catch( fail );
+			}
+		}, { rootMargin: '600px' } ).observe( form );
+
+		form.addEventListener( 'submit', function ( e ) {
+			e.preventDefault();
+			button.disabled = true;
+			fetch( url, { method: 'POST', body: new FormData( form ) } )
+				.then( function ( r ) {
+					return r.json();
+				} )
+				.then( function ( r ) {
+					say( r.success ? 'ok' : 'error', r.data.message );
+					if ( r.success ) {
+						form.reset();
+					}
+					// A used captcha can't be sent again.
+					var field = r.data.field;
+					return ( r.success || ! field || field === 'captcha' ? newCaptcha() : Promise.resolve() ).then( function () {
+						if ( field ) {
+							form.elements[ field ].focus();
+						}
+					} );
+				} )
+				.catch( fail )
+				.then( function () {
+					button.disabled = false;
+				} );
+		} );
+	} );
+
 	if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
 		return;
 	}

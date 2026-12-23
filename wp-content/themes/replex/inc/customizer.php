@@ -14,7 +14,7 @@ function replex_defaults() {
 		'hero_title'  => __( 'Apps you’ll love to tap.', 'replex' ),
 		'hero_text'   => __( 'Replex Solutions makes cheerful little apps for everyday jobs. First up: a PDF reader that does a whole lot more than read.', 'replex' ),
 		'play_url'    => 'https://play.google.com/store/apps/details?id=com.rplx.pdfreader',
-		'email'       => 'replex.sol@gmail.com',
+		'email'       => 'info@replexsolutions.com',
 		// Unsplash License. Photographers: Vitaly Gariev, Brooke Cagle, Seyi Ariyo.
 		'photo_1'     => $unsplash . 'photo-1758876018661-41b3c4012df8' . $crop,
 		'photo_2'     => $unsplash . 'photo-1522202176988-66273c2fd55f' . $crop,

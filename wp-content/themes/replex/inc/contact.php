@@ -7,29 +7,50 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_post_replex_contact', 'replex_handle_contact' );
-add_action( 'admin_post_nopriv_replex_contact', 'replex_handle_contact' );
+add_action( 'wp_ajax_replex_contact', 'replex_handle_contact' );
+add_action( 'wp_ajax_nopriv_replex_contact', 'replex_handle_contact' );
 
-function replex_contact_redirect( $status ) {
-	$back = wp_get_referer();
-	$back = $back ? $back : home_url( '/' );
-	wp_safe_redirect( add_query_arg( 'sent', $status, remove_query_arg( 'sent', $back ) ) . '#contact' );
-	exit;
+function replex_contact_error( $message, $field = '' ) {
+	wp_send_json_error(
+		array(
+			'message' => $message,
+			'field'   => $field,
+		)
+	);
 }
 
+/**
+ * No nonce here: visitors are logged out, a cached page would carry a stale one,
+ * and the single-use captcha token already ties each message to a real page view.
+ *
+ * phpcs:disable WordPress.Security.NonceVerification
+ */
 function replex_handle_contact() {
-	if ( ! isset( $_POST['replex_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['replex_nonce'] ) ), 'replex_contact' ) ) {
-		replex_contact_redirect( 'expired' );
-	}
+	$to   = replex_option( 'email' );
+	$sent = __( 'Message sent. We’ll reply by email.', 'replex' );
+
 	// Bots fill in the hidden field. Tell them it worked and send nothing.
 	if ( ! empty( $_POST['website'] ) ) {
-		replex_contact_redirect( 'yes' );
+		wp_send_json_success( array( 'message' => $sent ) );
 	}
-	$name    = isset( $_POST['your_name'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_POST['your_name'] ) ), 0, 100 ) : '';
-	$email   = isset( $_POST['your_email'] ) ? sanitize_email( wp_unslash( $_POST['your_email'] ) ) : '';
-	$message = isset( $_POST['message'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['message'] ) ), 0, 5000 ) : '';
-	if ( '' === $name || ! is_email( $email ) || '' === $message ) {
-		replex_contact_redirect( 'missing' );
+
+	$field   = function ( $key ) {
+		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	};
+	$name    = mb_substr( sanitize_text_field( $field( 'your_name' ) ), 0, 100 );
+	$email   = sanitize_email( $field( 'your_email' ) );
+	$message = mb_substr( sanitize_textarea_field( $field( 'message' ) ), 0, 5000 );
+	if ( '' === $name ) {
+		replex_contact_error( __( 'Please add your name.', 'replex' ), 'your_name' );
+	}
+	if ( ! is_email( $email ) ) {
+		replex_contact_error( __( 'Please check your email address.', 'replex' ), 'your_email' );
+	}
+	if ( '' === $message ) {
+		replex_contact_error( __( 'Please write a message.', 'replex' ), 'message' );
+	}
+	if ( ! replex_captcha_check( sanitize_text_field( $field( 'captcha_token' ) ), sanitize_text_field( $field( 'captcha' ) ) ) ) {
+		replex_contact_error( __( 'That didn’t match the picture. Here’s a new one to try.', 'replex' ), 'captcha' );
 	}
 
 	// One IP can send five messages an hour.
@@ -37,37 +58,21 @@ function replex_handle_contact() {
 	$key   = 'replex_contact_' . md5( $ip );
 	$count = (int) get_transient( $key );
 	if ( $count >= 5 ) {
-		replex_contact_redirect( 'slow' );
+		/* translators: %s: email address */
+		replex_contact_error( sprintf( __( 'That’s a lot of messages. Try again in an hour, or email %s.', 'replex' ), $to ) );
 	}
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
-	$sent = wp_mail(
-		replex_option( 'email' ),
+	$ok = wp_mail(
+		$to,
 		/* translators: %s: sender name */
 		sprintf( __( 'Website message from %s', 'replex' ), $name ),
 		$message . "\n\n" . $name . "\n" . $email,
 		array( 'Reply-To: ' . $email )
 	);
-	replex_contact_redirect( $sent ? 'yes' : 'no' );
-}
-
-/** Notice for the form after a submission. Returns array( type, text ) or null. */
-function replex_contact_notice() {
-	$status = isset( $_GET['sent'] ) ? sanitize_key( $_GET['sent'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	$email  = replex_option( 'email' );
-	switch ( $status ) {
-		case 'yes':
-			return array( 'ok', __( 'Message sent. We’ll reply by email.', 'replex' ) );
-		case 'missing':
-			return array( 'error', __( 'Please add your name, a valid email address and a message.', 'replex' ) );
-		case 'expired':
-			return array( 'error', __( 'The page was open too long, so the message wasn’t sent. Please send it again.', 'replex' ) );
-		case 'slow':
-			/* translators: %s: email address */
-			return array( 'error', sprintf( __( 'That’s a lot of messages. Try again in an hour, or email %s.', 'replex' ), $email ) );
-		case 'no':
-			/* translators: %s: email address */
-			return array( 'error', sprintf( __( 'The message couldn’t be sent. Please email %s instead.', 'replex' ), $email ) );
+	if ( ! $ok ) {
+		/* translators: %s: email address */
+		replex_contact_error( sprintf( __( 'The message couldn’t be sent. Please email %s instead.', 'replex' ), $to ) );
 	}
-	return null;
+	wp_send_json_success( array( 'message' => $sent ) );
 }

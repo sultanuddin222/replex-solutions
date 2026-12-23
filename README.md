@@ -18,6 +18,10 @@ Appearance > Customize > Replex has the headline, intro, photos, screenshots, ap
 
 Posts written under Posts > Add New appear at `/blogs/`, newest first. Set a featured image to give a post its own picture. Posts without one get an illustration. Comments follow Settings > Discussion.
 
+## Contact form
+
+Messages go to the email set under Appearance > Customize > Replex (info@replexsolutions.com by default). The captcha is drawn by the theme itself, so it needs no account or keys.
+
 ## app-ads.txt
 
 The theme serves its `app-ads.txt` at `https://replexsolutions.com/app-ads.txt` for AdMob. Change the file in the theme folder to update it.

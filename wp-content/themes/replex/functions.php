@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/captcha.php';
 require get_template_directory() . '/inc/contact.php';
 require get_template_directory() . '/inc/app-ads.php';
 require get_template_directory() . '/inc/blog.php';

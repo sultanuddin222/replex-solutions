@@ -135,6 +135,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .form__notice--ok { background: var(--sky); }
 .form__notice--error { background: var(--blush); color: #930003; }
 
+.form .btn:disabled { opacity: .6; cursor: wait; }
+.captcha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; min-height: 96px; }
+.captcha__img { display: block; border-radius: 22px; }
+.captcha__question { font: 600 1.5rem Fredoka, sans-serif; }
+.captcha__new { padding: 10px 18px; border: 0; border-radius: 999px; background: var(--sky); color: var(--navy); font: 600 1.1rem/1.2 Fredoka, sans-serif; cursor: pointer; }
+
 /* Inner pages */
 .banner { padding-block: 170px clamp(60px, 8vw, 120px); overflow: clip; }
 .banner__in { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: clamp(32px, 5vw, 90px); }
